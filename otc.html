@@ -1,0 +1,374 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Over The Counter | Medico Pharmacy</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #263746;
+        }
+
+        header {
+            background: #0a74da;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h1 {
+            font-size: 27px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #d9f5df;
+        }
+
+        .banner {
+            background: linear-gradient(
+                110deg,
+                rgba(10,116,218,0.92),
+                rgba(40,167,69,0.85)
+            ),
+            url('homepagebg.jpg');
+
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        .banner h2 {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .banner p {
+            font-size: 17px;
+        }
+
+        .search-section {
+            text-align: center;
+            padding: 30px 15px 15px;
+        }
+
+        .search-section input {
+            width: 90%;
+            max-width: 500px;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 25px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .categories {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .categories button {
+            background: #0a74da;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 6px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .categories button:hover,
+        .categories button.active {
+            background: #28a745;
+        }
+
+        .products {
+            padding: 25px 7% 50px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            padding: 22px;
+            text-align: center;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .product-card h3 {
+            color: #0456a0;
+            margin-bottom: 10px;
+        }
+
+        .product-card p {
+            color: #666;
+            margin-bottom: 12px;
+            min-height: 38px;
+        }
+
+        .price {
+            color: #28a745;
+            font-weight: bold;
+            font-size: 19px;
+            margin-bottom: 15px;
+        }
+
+        .product-card button {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .product-card button:hover {
+            background: #218838;
+        }
+
+        .notice {
+            background: #e8f3ff;
+            border-left: 5px solid #0a74da;
+            margin: 10px 7% 35px;
+            padding: 18px;
+            line-height: 1.6;
+            border-radius: 5px;
+        }
+
+        footer {
+            background: #0456a0;
+            color: white;
+            text-align: center;
+            padding: 22px;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                justify-content: center;
+                text-align: center;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 7px;
+            }
+
+            .banner h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>💊 Medico Pharmacy</h1>
+
+    <nav>
+        <a href="home3.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="pre2.html">Prescription</a>
+        <a href="contact.html">Contact</a>
+        <a href="signup.html">Login</a>
+    </nav>
+</header>
+
+<section class="banner">
+    <h2>Over The Counter Products</h2>
+    <p>Explore everyday healthcare and wellness essentials.</p>
+</section>
+
+<section class="search-section">
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search OTC products..."
+        onkeyup="filterProducts()"
+    >
+</section>
+
+<section class="categories">
+    <button class="active" onclick="filterCategory('all', this)">All Products</button>
+    <button onclick="filterCategory('firstaid', this)">First Aid</button>
+    <button onclick="filterCategory('wellness', this)">Wellness</button>
+    <button onclick="filterCategory('personal', this)">Personal Care</button>
+    <button onclick="filterCategory('health', this)">Health Devices</button>
+</section>
+
+<section class="products" id="productList">
+
+    <div class="product-card" data-category="firstaid">
+        <div class="product-icon">🩹</div>
+        <h3>Adhesive Bandages</h3>
+        <p>Basic first-aid supplies.</p>
+        <div class="price">₹50</div>
+        <button onclick="addToCart('Adhesive Bandages')">Add to Cart</button>
+    </div>
+
+    <div class="product-card" data-category="firstaid">
+        <div class="product-icon">🧴</div>
+        <h3>Antiseptic Solution</h3>
+        <p>First-aid hygiene product.</p>
+        <div class="price">₹90</div>
+        <button onclick="addToCart('Antiseptic Solution')">Add to Cart</button>
+    </div>
+
+    <div class="product-card" data-category="wellness">
+        <div class="product-icon">💧</div>
+        <h3>ORS Sachets</h3>
+        <p>Oral rehydration product.</p>
+        <div class="price">₹20</div>
+        <button onclick="addToCart('ORS Sachets')">Add to Cart</button>
+    </div>
+
+    <div class="product-card" data-category="wellness">
+        <div class="product-icon">🍬</div>
+        <h3>Throat Lozenges</h3>
+        <p>Everyday throat-care product.</p>
+        <div class="price">₹35</div>
+        <button onclick="addToCart('Throat Lozenges')">Add to Cart</button>
+    </div>
+
+    <div class="product-card" data-category="personal">
+        <div class="product-icon">🧼</div>
+        <h3>Hand Sanitizer</h3>
+        <p>Hand hygiene essential.</p>
+        <div class="price">₹60</div>
+        <button onclick="addToCart('Hand Sanitizer')">Add to Cart</button>
+    </div>
+
+    <div class="product-card" data-category="personal">
+        <div class="product-icon">🪥</div>
+        <h3>Toothpaste</h3>
+        <p>Daily oral-care essential.</p>
+        <div class="price">₹75</div>
+        <button onclick="addToCart('Toothpaste')">Add to Cart</button>
+    </div>
+
+    <div class="product-card" data-category="health">
+        <div class="product-icon">🌡️</div>
+        <h3>Digital Thermometer</h3>
+        <p>Device for measuring temperature.</p>
+        <div class="price">₹150</div>
+        <button onclick="addToCart('Digital Thermometer')">Add to Cart</button>
+    </div>
+
+    <div class="product-card" data-category="health">
+        <div class="product-icon">🩺</div>
+        <h3>BP Monitor</h3>
+        <p>Blood pressure monitoring device.</p>
+        <div class="price">₹1200</div>
+        <button onclick="addToCart('BP Monitor')">Add to Cart</button>
+    </div>
+
+</section>
+
+<div class="notice">
+    <strong>Health Notice:</strong>
+    Product information and prices shown here are sample details for a
+    student project. Always read product labels and consult a pharmacist
+    or healthcare professional before using medicines. Some products may
+    have age restrictions or other requirements.
+</div>
+
+<footer>
+    <p>© 2026 Medico Pharmacy | Your Health, Our Priority</p>
+    <p>Contact: medicopharmacy@example.com</p>
+</footer>
+
+<script>
+    let cartCount = 0;
+
+    function addToCart(productName) {
+        cartCount++;
+
+        alert(
+            productName + " added to cart!\n" +
+            "Total items added: " + cartCount
+        );
+    }
+
+    function filterCategory(category, button) {
+        const cards = document.querySelectorAll('.product-card');
+
+        cards.forEach(card => {
+            if (
+                category === 'all' ||
+                card.dataset.category === category
+            ) {
+                card.style.display = 'block';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+
+        document.querySelectorAll('.categories button').forEach(btn => {
+            btn.classList.remove('active');
+        });
+
+        button.classList.add('active');
+
+        document.getElementById('searchInput').value = '';
+    }
+
+    function filterProducts() {
+        const searchValue = document
+            .getElementById('searchInput')
+            .value.toLowerCase();
+
+        const cards = document.querySelectorAll('.product-card');
+
+        cards.forEach(card => {
+            const productName = card
+                .querySelector('h3')
+                .textContent.toLowerCase();
+
+            card.style.display =
+                productName.includes(searchValue) ? 'block' : 'none';
+        });
+
+        document.querySelectorAll('.categories button').forEach(btn => {
+            btn.classList.remove('active');
+        });
+    }
+</script>
+
+</body>
+</html>
+```

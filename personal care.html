@@ -1,0 +1,556 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Care | Medico Pharmacy</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f7fb;
+    color: #263746;
+}
+
+/* HEADER */
+header {
+    background: #0a74da;
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 18px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #d9f5df;
+}
+
+/* HERO */
+.hero {
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 50px 20px;
+
+    background:
+        linear-gradient(
+            110deg,
+            rgba(10,116,218,0.90),
+            rgba(40,167,69,0.75)
+        ),
+        url('homepagebg.jpg');
+
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.hero h1 {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+/* SEARCH */
+.search-section {
+    text-align: center;
+    padding: 30px 15px 15px;
+}
+
+.search-section input {
+    width: 90%;
+    max-width: 500px;
+    padding: 14px 18px;
+    border: 1px solid #ccc;
+    border-radius: 25px;
+    font-size: 16px;
+    outline: none;
+}
+
+/* CATEGORY FILTERS */
+.categories {
+    text-align: center;
+    padding: 20px;
+}
+
+.categories button {
+    background: #0a74da;
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    margin: 6px;
+    border-radius: 22px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.categories button:hover,
+.categories button.active {
+    background: #28a745;
+}
+
+/* PRODUCTS GRID */
+.products {
+    padding: 25px 7% 50px;
+
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+    align-items: stretch;
+}
+
+/* PRODUCT CARD */
+.product-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: 0.3s;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.product-image {
+    height: 170px;
+    background: #e8f3ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 65px;
+}
+
+.product-info {
+    padding: 20px 15px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.product-info h3 {
+    color: #0456a0;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.product-info p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.5;
+    min-height: 42px;
+    flex-grow: 1;
+}
+
+.price {
+    color: #28a745;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.product-info button {
+    background: #28a745;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    margin-top: auto;
+}
+
+.product-info button:hover {
+    background: #218838;
+}
+
+/* INFORMATION */
+.info-section {
+    margin: 10px 7% 40px;
+    background: #e8f3ff;
+    border-left: 5px solid #0a74da;
+    padding: 20px;
+    border-radius: 6px;
+    line-height: 1.7;
+}
+
+/* FOOTER */
+footer {
+    background: #0456a0;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    line-height: 1.8;
+}
+
+/* RESPONSIVE */
+@media(max-width: 1000px) {
+    .products {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 750px) {
+    .products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 500px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        text-align: center;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 7px;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    .products {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo">💊 Medico Pharmacy</div>
+
+    <nav>
+        <a href="home3.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="pre2.html">Prescription</a>
+        <a href="otc.html">OTC</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Personal Care Products</h1>
+
+        <p>
+            Take care of yourself every day.
+            Explore our collection of hygiene,
+            skincare, haircare and oral-care essentials.
+        </p>
+    </div>
+</section>
+
+<!-- SEARCH -->
+<div class="search-section">
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search personal care products..."
+        onkeyup="filterProducts()"
+    >
+</div>
+
+<!-- FILTER BUTTONS -->
+<div class="categories">
+    <button class="active" onclick="filterCategory('all', this)">
+        All Products
+    </button>
+
+    <button onclick="filterCategory('skincare', this)">
+        Skin Care
+    </button>
+
+    <button onclick="filterCategory('haircare', this)">
+        Hair Care
+    </button>
+
+    <button onclick="filterCategory('oralcare', this)">
+        Oral Care
+    </button>
+
+    <button onclick="filterCategory('hygiene', this)">
+        Hygiene
+    </button>
+</div>
+
+<!-- PRODUCT CARDS -->
+<section class="products" id="productList">
+
+    <div class="product-card" data-category="skincare">
+        <div class="product-image">🧴</div>
+        <div class="product-info">
+            <h3>Moisturizing Lotion</h3>
+            <p>Daily skin moisturizing product.</p>
+            <div class="price">₹180</div>
+            <button onclick="addToCart('Moisturizing Lotion')">
+                Add to Cart
+            </button>
+        </div>
+    </div>
+
+    <div class="product-card" data-category="skincare">
+        <div class="product-image">☀️</div>
+        <div class="product-info">
+            <h3>Sunscreen Lotion</h3>
+            <p>Sun protection skincare product.</p>
+            <div class="price">₹250</div>
+            <button onclick="addToCart('Sunscreen Lotion')">
+                Add to Cart
+            </button>
+        </div>
+    </div>
+
+    <div class="product-card" data-category="skincare">
+        <div class="product-image">🧼</div>
+        <div class="product-info">
+            <h3>Face Wash</h3>
+            <p>Daily facial cleansing product.</p>
+            <div class="price">₹120</div>
+            <button onclick="addToCart('Face Wash')">
+                Add to Cart
+            </button>
+        </div>
+    </div>
+
+    <div class="product-card" data-category="haircare">
+        <div class="product-image">🧴</div>
+        <div class="product-info">
+            <h3>Shampoo</h3>
+            <p>Everyday hair cleansing essential.</p>
+            <div class="price">₹160</div>
+            <button onclick="addToCart('Shampoo')">
+                Add to Cart
+            </button>
+        </div>
+    </div>
+
+    <div class="product-card" data-category="haircare">
+        <div class="product-image">🪮</div>
+        <div class="product-info">
+            <h3>Hair Conditioner</h3>
+            <p>Hair conditioning product.</p>
+            <div class="price">₹190</div>
+            <button onclick="addToCart('Hair Conditioner')">
+                Add to Cart
+            </button>
+        </div>
+    </div>
+
+    <div class="product-card" data-category="haircare">
+        <div class="product-image">🫙</div>
+        <div class="product-info">
+            <h3>Hair Oil</h3>
+            <p>Everyday hair-care essential.</p>
+            <div class="price">₹140</div>
+            <button onclick="addToCart('Hair Oil')">
+                Add to Cart
+            </button>
+        </div>
+    </div>
+
+    <div class="product-card" data-category="oralcare">
+        <div class="product-image">🪥</div>
+        <div class="product-info">
+            <h3>Toothbrush</h3>
+            <p>Daily oral hygiene essential.</p>
+            <div class="price">₹50</div>
+            <button onclick="addToCart('Toothbrush')">
+                Add to Cart
+            </button>
+        </div>
+    </div>
+
+    <div class="product-card" data-category="oralcare">
+        <div class="product-image">😁</div>
+        <div class="product-info">
+            <h3>Toothpaste</h3>
+            <p>Daily teeth-cleaning product.</p>
+            <div class="price">₹85</div>
+            <button onclick="addToCart('Toothpaste')">
+                Add to Cart
+            </button>
+        </div>
+    </div>
+
+    <div class="product-card" data-category="oralcare">
+        <div class="product-image">🫧</div>
+        <div class="product-info">
+            <h3>Mouthwash</h3>
+            <p>Oral hygiene product.</p>
+            <div class="price">₹130</div>
+            <button onclick="addToCart('Mouthwash')">
+                Add to Cart
+            </button>
+        </div>
+    </div>
+
+    <div class="product-card" data-category="hygiene">
+        <div class="product-image">🧻</div>
+        <div class="product-info">
+            <h3>Wet Wipes</h3>
+            <p>Convenient personal hygiene wipes.</p>
+            <div class="price">₹75</div>
+            <button onclick="addToCart('Wet Wipes')">
+                Add to Cart
+            </button>
+        </div>
+    </div>
+
+    <div class="product-card" data-category="hygiene">
+        <div class="product-image">🧴</div>
+        <div class="product-info">
+            <h3>Hand Wash</h3>
+            <p>Hand-cleaning essential.</p>
+            <div class="price">₹95</div>
+            <button onclick="addToCart('Hand Wash')">
+                Add to Cart
+            </button>
+        </div>
+    </div>
+
+    <div class="product-card" data-category="hygiene">
+        <div class="product-image">🧻</div>
+        <div class="product-info">
+            <h3>Sanitary Products</h3>
+            <p>Personal hygiene essentials.</p>
+            <div class="price">₹110</div>
+            <button onclick="addToCart('Sanitary Products')">
+                Add to Cart
+            </button>
+        </div>
+    </div>
+
+</section>
+
+<!-- NOTICE -->
+<div class="info-section">
+    <strong>Product Information:</strong>
+    The products and prices displayed are sample details for this
+    student project. Check product labels and choose products
+    appropriate for your needs.
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <h3>💊 Medico Pharmacy</h3>
+    <p>Your Health, Our Priority</p>
+    <p>© 2026 Medico Pharmacy. All Rights Reserved.</p>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+
+let cartCount = 0;
+
+function addToCart(productName) {
+    cartCount++;
+
+    alert(
+        productName + " added to cart!\n" +
+        "Total items added: " + cartCount
+    );
+}
+
+function filterCategory(category, button) {
+
+    const cards = document.querySelectorAll('.product-card');
+
+    cards.forEach(card => {
+
+        if (
+            category === 'all' ||
+            card.dataset.category === category
+        ) {
+            card.style.display = 'flex';
+        } else {
+            card.style.display = 'none';
+        }
+
+    });
+
+    document.querySelectorAll('.categories button').forEach(btn => {
+        btn.classList.remove('active');
+    });
+
+    button.classList.add('active');
+
+    document.getElementById('searchInput').value = '';
+}
+
+function filterProducts() {
+
+    const searchValue = document
+        .getElementById('searchInput')
+        .value.toLowerCase();
+
+    const cards = document.querySelectorAll('.product-card');
+
+    cards.forEach(card => {
+
+        const productName = card
+            .querySelector('h3')
+            .textContent.toLowerCase();
+
+        card.style.display =
+            productName.includes(searchValue) ? 'flex' : 'none';
+
+    });
+
+    document.querySelectorAll('.categories button').forEach(btn => {
+        btn.classList.remove('active');
+    });
+}
+
+</script>
+
+</body>
+</html>

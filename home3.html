@@ -1,0 +1,532 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medico Pharmacy - Home</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f7fb;
+    color: #263746;
+}
+
+
+header {
+    background: #0a74da;
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 18px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #d9f5df;
+}
+
+
+.hero {
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    padding: 70px 8%;
+
+    background:
+        linear-gradient(
+            110deg,
+            rgba(10,116,218,0.90),
+            rgba(40,167,69,0.72)
+        ),
+        url('homepagebg.jpg');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    color: white;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero h1 {
+    font-size: 45px;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    background: #28a745;
+    color: white;
+    text-decoration: none;
+    padding: 13px 25px;
+    border-radius: 6px;
+    font-weight: bold;
+    margin: 5px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #218838;
+    transform: translateY(-2px);
+}
+
+.btn-blue {
+    background: #0456a0;
+}
+
+.btn-blue:hover {
+    background: #03447f;
+}
+
+
+section {
+    padding: 55px 7%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-title h2 {
+    font-size: 30px;
+    color: #0456a0;
+    margin-bottom: 10px;
+}
+
+.section-title p {
+    color: #666;
+    font-size: 16px;
+}
+
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    align-items: stretch;
+}
+
+.category-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    text-decoration: none;
+    color: #263746;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: 0.3s;
+
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.category-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.13);
+}
+
+.category-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    display: block;
+}
+
+.card-content {
+    padding: 22px;
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.card-content h3 {
+    color: #0456a0;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.card-content p {
+    color: #666;
+    line-height: 1.6;
+    font-size: 15px;
+    flex-grow: 1;
+    margin-bottom: 15px;
+}
+
+.card-link {
+    display: inline-block;
+    background: #28a745;
+    color: white;
+    padding: 11px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    margin-top: auto;
+}
+
+.prescription-banner {
+    background: linear-gradient(110deg, #0a74da, #28a745);
+    color: white;
+    text-align: center;
+    border-radius: 12px;
+    padding: 40px 20px;
+}
+
+.prescription-banner h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.prescription-banner p {
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.feature-card {
+    background: white;
+    padding: 25px 18px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+}
+
+.feature-card .icon {
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+
+.feature-card h3 {
+    color: #0456a0;
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    color: #666;
+    line-height: 1.6;
+}
+
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.step-card {
+    background: #e8f3ff;
+    border-radius: 10px;
+    padding: 25px 18px;
+    text-align: center;
+}
+
+.step-number {
+    background: #28a745;
+    color: white;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.step-card h3 {
+    color: #0456a0;
+    margin-bottom: 10px;
+}
+
+
+footer {
+    background: #0456a0;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    line-height: 1.8;
+}
+
+footer p {
+    font-size: 14px;
+}
+
+
+@media (max-width: 900px) {
+    .category-grid,
+    .features-grid,
+    .steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        text-align: center;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 7px;
+    }
+
+    .hero {
+        min-height: 430px;
+        padding: 55px 7%;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .category-grid,
+    .features-grid,
+    .steps {
+        grid-template-columns: 1fr;
+    }
+
+    .category-card img {
+        height: 200px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+
+<header>
+    <div class="logo">💊 Medico Pharmacy</div>
+
+    <nav>
+        <a href="home3.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="pre2.html">Prescription</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html">Logout</a>
+    </nav>
+</header>
+
+
+<div class="hero">
+    <div class="hero-content">
+        <h1>Your Health, Our Priority</h1>
+
+        <p>
+            Welcome to Medico Pharmacy. Explore healthcare essentials,
+            discover wellness products and find everyday healthcare
+            information in one place.
+        </p>
+
+        <a href="shop.html" class="btn">Shop Now</a>
+        <a href="pre2.html" class="btn btn-blue">
+            Upload Prescription
+        </a>
+    </div>
+</div>
+
+
+<section>
+    <div class="section-title">
+        <h2>Explore Our Categories</h2>
+        <p>Find the healthcare products you need</p>
+    </div>
+
+    <div class="category-grid">
+
+       
+        <a href="pre2.html" class="category-card">
+            <img src="pre.jpg"
+                 alt="Prescription medicines">
+
+            <div class="card-content">
+                <h3>Prescription Medicines</h3>
+
+                <p>
+                    Submit your prescription for pharmacist
+                    review and verification.
+                </p>
+
+                <span class="card-link">Upload Prescription</span>
+            </div>
+        </a>
+
+        
+        <a href="otc.html" class="category-card">
+            <img src="otc.jxl"
+                 alt="Over the counter products">
+
+            <div class="card-content">
+                <h3>Over The Counter</h3>
+
+                <p>
+                    Explore everyday healthcare and
+                    first-aid essentials.
+                </p>
+
+                <span class="card-link">Explore Products</span>
+            </div>
+        </a>
+
+        
+        <a href="personal care.html" class="category-card">
+            <img src="personal care.jxl"
+                 alt="Personal care products">
+
+            <div class="card-content">
+                <h3>Personal Care</h3>
+
+                <p>
+                    Discover personal hygiene and
+                    everyday care essentials.
+                </p>
+
+                <span class="card-link">Explore More</span>
+            </div>
+        </a>
+
+    </div>
+</section>
+
+<section>
+    <div class="prescription-banner">
+        <h2>Have a Prescription?</h2>
+
+        <p>
+            Submit your prescription through our prescription
+            page for review.
+        </p>
+
+        <a href="pre2.html" class="btn btn-blue">
+            Submit Prescription
+        </a>
+    </div>
+</section>
+
+
+<section>
+    <div class="section-title">
+        <h2>Why Choose Medico Pharmacy?</h2>
+        <p>Making healthcare information easier to access</p>
+    </div>
+
+    <div class="features-grid">
+
+        <div class="feature-card">
+            <div class="icon">💊</div>
+            <h3>Wide Selection</h3>
+            <p>
+                Explore a variety of healthcare
+                and personal care products.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">🛡️</div>
+            <h3>Prescription Review</h3>
+            <p>
+                Prescription medicines require
+                appropriate verification.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">❤️</div>
+            <h3>Health Awareness</h3>
+            <p>
+                Find useful information about
+                everyday healthcare essentials.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <div class="section-title">
+        <h2>How It Works</h2>
+        <p>Three simple steps to explore our website</p>
+    </div>
+
+    <div class="steps">
+
+        <div class="step-card">
+            <div class="step-number">1</div>
+            <h3>Explore</h3>
+            <p>Browse available product categories.</p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-number">2</div>
+            <h3>Select</h3>
+            <p>Choose the products you want to explore.</p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-number">3</div>
+            <h3>Submit</h3>
+            <p>Submit prescription details when required.</p>
+        </div>
+
+    </div>
+</section>
+
+
+<footer>
+    <h3>💊 Medico Pharmacy</h3>
+    <p>Your Health, Our Priority</p>
+    <p>© 2026 Medico Pharmacy. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
